@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateWatch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>GateWatch</h1>
+    <p id="status" role="status">Loading</p>
+  </header>
+  <main>
+    <section class="totals" aria-label="Totals">
+      <div><b id="open">0</b><span>Open alerts</span></div>
+      <div><b id="high">0</b><span>High severity</span></div>
+      <div><b id="events">0</b><span>Badge reads, 24 h</span></div>
+      <div><b id="denied">0</b><span>Refused, 24 h</span></div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>Alerts</h2>
+        <label><input type="checkbox" id="openOnly" checked> Open only</label>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Severity</th><th>What happened</th><th>Rule</th><th>Raised</th><th></th></tr></thead>
+          <tbody id="alerts"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>Badge reads per hour</h2>
+        <p class="legend"><i class="granted"></i>Granted <i class="refused"></i>Refused</p>
+      </div>
+      <div id="chart" role="img" aria-label="Badge reads per hour for the last 24 hours"></div>
+    </section>
+
+    <section>
+      <h2>Latest reads</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Time</th><th>Badge</th><th>Door</th><th>Result</th></tr></thead>
+          <tbody id="reads"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="ackDialog">
+    <form method="dialog" id="ackForm">
+      <h2>Acknowledge alert</h2>
+      <p id="ackMessage"></p>
+      <label>Your name <input id="ackBy" maxlength="100" required></label>
+      <label>API key <input id="ackKey" type="password" autocomplete="off" required></label>
+      <p id="ackError" class="error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="ackCancel">Cancel</button>
+        <button type="submit" class="primary">Acknowledge</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package gatewatch.v1;
+
+option csharp_namespace = "GateWatch.Grpc";
+
+import "google/protobuf/timestamp.proto";
+
+// High-volume ingest for door controllers. Calls need the x-api-key header.
+service EventIngest {
+  rpc Submit (BadgeEvent) returns (SubmitReply);
+  // Sends many events over one connection and returns a summary at the end.
+  rpc SubmitStream (stream BadgeEvent) returns (StreamSummary);
+}
+
+message BadgeEvent {
+  string id = 1; // GUID, chosen by the sender so that retries are safe
+  string badge_id = 2;
+  string door_id = 3;
+  google.protobuf.Timestamp occurred_at = 4;
+  bool granted = 5;
+}
+
+message SubmitReply {
+  string id = 1;
+}
+
+message StreamSummary {
+  int32 accepted = 1;
+  int32 rejected = 2;
+}

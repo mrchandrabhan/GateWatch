@@ -1,0 +1,61 @@
+x-connections: &connections
+  ConnectionStrings__SqlServer: "Server=sqlserver;Database=GateWatch;User Id=sa;Password=${MSSQL_SA_PASSWORD:?copy .env.example to .env};TrustServerCertificate=True"
+  ConnectionStrings__RabbitMq: "amqp://guest:guest@rabbitmq:5672"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?copy .env.example to .env}
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "127.0.0.1:15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      args:
+        PROJECT: GateWatch.Api
+    environment:
+      <<: *connections
+      ApiKey: ${GATEWATCH_API_KEY:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /healthz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    depends_on:
+      sqlserver:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      args:
+        PROJECT: GateWatch.Worker
+    environment: *connections
+    restart: on-failure
+    depends_on:
+      # The API creates the database, so the worker waits for it.
+      api:
+        condition: service_healthy
+
+volumes:
+  sqldata:

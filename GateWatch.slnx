@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GateWatch.Api/GateWatch.Api.csproj" />
+    <Project Path="src/GateWatch.Core/GateWatch.Core.csproj" />
+    <Project Path="src/GateWatch.Infrastructure/GateWatch.Infrastructure.csproj" />
+    <Project Path="src/GateWatch.Simulator/GateWatch.Simulator.csproj" />
+    <Project Path="src/GateWatch.Worker/GateWatch.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GateWatch.Tests/GateWatch.Tests.csproj" />
+  </Folder>
+</Solution>
