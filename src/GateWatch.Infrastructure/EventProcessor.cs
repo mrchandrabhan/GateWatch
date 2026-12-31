@@ -55,8 +55,8 @@ public sealed class EventProcessor(GateWatchDbContext db, RuleEngine rules)
             // One SaveChanges is one transaction: the event and its alerts are saved together or not at all.
             await db.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException
-            { Number: UniqueIndexViolation or UniqueConstraintViolation })
+        catch (DbUpdateException ex) when (
+            ex.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation })
         {
             // Another worker stored the same event between our check and the insert.
             return (ProcessResult.Duplicate, []);

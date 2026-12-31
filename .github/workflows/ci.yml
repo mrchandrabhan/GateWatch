@@ -29,6 +29,8 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build GateWatch.slnx -c Release -warnaserror
+      - run: dotnet list GateWatch.slnx package --vulnerable --include-transitive
+      - run: dotnet list src/GateWatch.Api package
       - run: dotnet format GateWatch.slnx --verify-no-changes --no-restore
       - run: dotnet test GateWatch.slnx -c Release --no-build --logger "console;verbosity=normal"
         env:
