@@ -7,6 +7,6 @@
     <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
     <!-- Newer than the version AspNetCore.OpenApi asks for, which has a known vulnerability. -->
-    <PackageReference Include="Microsoft.OpenApi" Version="2.*" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
   </ItemGroup>
 </Project>
